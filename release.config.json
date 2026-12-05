@@ -1,0 +1,11 @@
+{
+  "github": {
+    "owner": "",
+    "repo": "februus"
+  },
+  "update": {
+    "provider": "manifest",
+    "autoDownload": false,
+    "autoInstall": false
+  }
+}

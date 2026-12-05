@@ -1,0 +1,150 @@
+{
+  "name": "februus",
+  "version": "0.13.2",
+  "description": "Februus AI code workspace",
+  "author": "Шамановский Максим",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/genIntegrity.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "postinstall": "electron-builder install-app-deps",
+    "dist": "npm run build && electron-builder --win --x64 --publish=never",
+    "dist:dir": "npm run build && electron-builder --dir --publish=never"
+  },
+  "build": {
+    "appId": "ai.februus.app",
+    "productName": "Februus",
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json",
+      "release.config.json",
+      "auth.config.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "pentest-lab",
+        "to": "pentest-lab",
+        "filter": [
+          "catalog.json"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeader": "build/installerHeader.bmp",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeaderIcon": "build/icon.ico",
+      "license": "build/license_ru.html",
+      "include": "build/installer.nsh",
+      "installerLanguages": [
+        "ru_RU"
+      ],
+      "language": "1049",
+      "multiLanguageInstaller": false,
+      "displayLanguageSelector": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^1.2.12",
+    "@ai-sdk/openai": "^1.3.22",
+    "@ai-sdk/openai-compatible": "^0.2.14",
+    "@dagrejs/dagre": "^2.0.4",
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@monaco-editor/react": "^4.6.0",
+    "@xyflow/react": "^12.0.0",
+    "ai": "^4.3.16",
+    "better-sqlite3": "^12.10.0",
+    "chokidar": "^5.0.0",
+    "d3-force": "^3.0.0",
+    "devlop": "^1.1.0",
+    "electron-updater": "^6.8.3",
+    "elkjs": "^0.9.3",
+    "fuse.js": "^7.1.0",
+    "graphology": "^0.25.4",
+    "graphology-communities-louvain": "^2.0.1",
+    "graphology-types": "^0.24.8",
+    "hast-util-to-jsx-runtime": "^2.3.6",
+    "js-yaml": "^4.1.1",
+    "lucide-react": "^0.460.0",
+    "monaco-editor": "^0.52.0",
+    "ollama-ai-provider": "^1.2.0",
+    "prism-react-renderer": "^2.4.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "zod": "^3.24.2",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/d3-force": "^3.0.10",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.2",
+    "@vitest/coverage-v8": "^2.1.8",
+    "autoprefixer": "^10.4.20",
+    "electron": "^32.2.0",
+    "electron-builder": "^26.8.1",
+    "electron-builder-notarize": "^1.5.2",
+    "fast-check": "^3.23.2",
+    "happy-dom": "^15.11.7",
+    "postcss": "^8.4.47",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^3.4.13",
+    "to-ico": "^1.1.5",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.9",
+    "vite-plugin-electron": "^0.28.8",
+    "vite-plugin-electron-renderer": "^0.14.6",
+    "vitest": "^2.1.8"
+  }
+}

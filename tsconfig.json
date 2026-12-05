@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@understand-anything/core/schema": ["packages/understand-anything/core/src/schema.ts"],
+      "@understand-anything/core/search": ["packages/understand-anything/core/src/search.ts"],
+      "@understand-anything/core/types": ["packages/understand-anything/core/src/types.ts"],
+      "@understand-anything/core": ["packages/understand-anything/core/src/index.ts"]
+    }
+  },
+  "include": ["src", "electron"],
+  "exclude": ["src/understand/dashboard/**/__tests__/**"]
+}

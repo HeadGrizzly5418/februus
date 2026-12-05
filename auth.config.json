@@ -1,0 +1,6 @@
+{
+  "auth": {
+    "required": false,
+    "skipInDev": true
+  }
+}
