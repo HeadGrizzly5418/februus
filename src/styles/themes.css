@@ -1,0 +1,407 @@
+/*
+ * Themes — palettes are CSS variables consumed by Tailwind tokens
+ * (see tailwind.config.cjs). Switching is done by setting
+ * `document.documentElement.dataset.theme = '<id>'`.
+ *
+ * Each theme exports a full set: bg, fg, border, accent.
+ * Custom themes from the editor are injected at runtime by
+ * `src/lib/themes.ts` via a <style id="februus-custom-themes"> tag.
+ */
+
+/* ─── Default (current dark) ─── */
+:root,
+:root[data-theme='default'] {
+  --bg: 11 11 13;             /* #0b0b0d  */
+  --bg-elevated: 19 19 22;    /* #131316  */
+  --bg-subtle: 26 26 31;      /* #1a1a1f  */
+
+  --border: 38 38 44;         /* #26262c  */
+  --border-subtle: 30 30 35;  /* #1e1e23  */
+
+  --fg: 232 232 234;          /* #e8e8ea  */
+  --fg-muted: 154 154 163;    /* #9a9aa3  */
+  --fg-subtle: 107 107 117;   /* #6b6b75  */
+
+  --accent: 124 92 255;       /* #7c5cff  */
+  --accent-hover: 138 108 255;/* #8a6cff  */
+
+  --code-bg: 15 15 18;        /* #0f0f12 */
+
+  /* Open Design compatible tokens */
+  --od-bg: #0b0b0d;
+  --od-bg-app: #0b0b0d;
+  --od-bg-panel: #131316;
+  --od-bg-subtle: #1a1a1f;
+  --od-bg-elevated: #19191c;
+  --od-surface: #131316;
+  --od-border: #26262c;
+  --od-border-strong: #38383f;
+  --od-border-soft: #1e1e23;
+  --od-fg: #e8e8ea;
+  --od-fg-muted: #9a9aa3;
+  --od-fg-subtle: #6b6b75;
+  --od-fg-faint: #4e4e56;
+  --od-accent: #7c5cff;
+  --od-accent-hover: #8a6cff;
+  --od-accent-active: #6b4de6;
+
+  color-scheme: dark;
+}
+
+/* ─── Sakura (katana style) ─── */
+:root[data-theme='sakura'] {
+  --bg: 25 13 22;             /* #190d16  очень тёмная сливово-розовая */
+  --bg-elevated: 33 17 30;    /* #21111e  */
+  --bg-subtle: 44 23 41;      /* #2c1729  */
+
+  --border: 76 39 71;         /* #4c2747  */
+  --border-subtle: 56 28 51;  /* #381c33  */
+
+  --fg: 255 235 240;          /* #ffebf0  очень светло-розовый */
+  --fg-muted: 217 178 198;    /* #d9b2c6  */
+  --fg-subtle: 158 122 145;   /* #9e7a91  */
+
+  --accent: 255 138 175;      /* #ff8aaf  цвет лепестков сакуры */
+  --accent-hover: 255 165 196;/* #ffa5c4  */
+
+  --code-bg: 22 11 19;        /* чуть темнее основного фона */
+
+  /* Open Design compatible tokens */
+  --od-bg: #190d16;
+  --od-bg-app: #190d16;
+  --od-bg-panel: #21111e;
+  --od-bg-subtle: #2c1729;
+  --od-bg-elevated: #21111e;
+  --od-surface: #21111e;
+  --od-border: #4c2747;
+  --od-border-strong: #5c3257;
+  --od-border-soft: #381c33;
+  --od-fg: #ffebf0;
+  --od-fg-muted: #d9b2c6;
+  --od-fg-subtle: #9e7a91;
+  --od-fg-faint: #7a5a71;
+  --od-accent: #ff8aaf;
+  --od-accent-hover: #ffa5c4;
+  --od-accent-active: #e6708f;
+
+  color-scheme: dark;
+}
+
+
+/* ─── Кумо но Самурай (M.B.) ─── */
+/*
+ * Палитра дублирует JS-конфиг в src/lib/themes.ts → BUILTIN_THEMES.
+ * Один источник правды нам не критичен, потому что JS-код всегда
+ * перезаписывает CSS-вариаблы при applyTheme(). Этот блок нужен
+ * только для FOUC-protection: при первом рендере, до выполнения
+ * `initThemes()`, мы хотя бы покажем правильные базовые цвета,
+ * а не дефолтные purple — иначе на доли секунды видно «прыжок».
+ */
+:root[data-theme='mb-samurai'] {
+  --bg: 14 31 37;             /* #0e1f25 */
+  --bg-elevated: 20 40 50;    /* #142832 */
+  --bg-subtle: 26 51 64;      /* #1a3340 */
+
+  --border: 58 101 115;       /* #3a6573 — заметнее для контуров */
+  --border-subtle: 42 79 91;  /* #2a4f5b */
+
+  --fg: 244 250 251;          /* #f4fafb — почти белый, читаемый */
+  --fg-muted: 194 214 220;    /* #c2d6dc */
+  --fg-subtle: 138 169 177;   /* #8aa9b1 */
+
+  --accent: 154 221 224;      /* #9adde0 — яркий бирюзовый */
+  --accent-hover: 184 234 236;/* #b8eaec */
+
+  --code-bg: 15 36 43;        /* #0f242b */
+
+  /* Open Design compatible tokens */
+  --od-bg: #0e1f25;
+  --od-bg-app: #0e1f25;
+  --od-bg-panel: #142832;
+  --od-bg-subtle: #1a3340;
+  --od-bg-elevated: #142832;
+  --od-surface: #142832;
+  --od-border: #3a6573;
+  --od-border-strong: #4a7583;
+  --od-border-soft: #2a4f5b;
+  --od-fg: #f4fafb;
+  --od-fg-muted: #c2d6dc;
+  --od-fg-subtle: #8aa9b1;
+  --od-fg-faint: #5a7981;
+  --od-accent: #9adde0;
+  --od-accent-hover: #b8eaec;
+  --od-accent-active: #7ac4c7;
+
+  color-scheme: dark;
+}
+
+/*
+ * MB theme — Light contour glow.
+ *
+ * Тонкое белое/бирюзовое свечение по основным контурам UI (бордеры
+ * панелей, кнопки, заголовки, accent-ы). Визуально делает интерфейс
+ * «дышащим», подчёркивает форму без жирной обводки.
+ *
+ * Никаких изменений семантики — только декоративный box-shadow и
+ * text-shadow. Скорость рендера не страдает: tailwind classes
+ * `border-border-subtle`, `border-accent` итд получают доп. shadow
+ * через каскад без пересчёта layout'а.
+ *
+ * Все правила специфичны через `:root[data-theme='mb-samurai']` —
+ * другие темы их не трогают.
+ */
+:root[data-theme='mb-samurai'] {
+  /* Глобальный фон страниц — едва заметный бирюзовый «aura» под
+     content'ом проводника / редактора. Не overrides bg-elevated
+     панелей, а добавляет body-level подсветку. */
+  background-color: rgb(14 31 37);
+}
+
+:root[data-theme='mb-samurai'] {
+  /* v0.10.5: html красится в solid bg как «дно». А body — прозрачный,
+     чтобы fixed-overlay c z-index: -1 (постер самурая) был виден между
+     html и body. При этом панели UI имеют свой `bg-bg` поверх body, и
+     постер виден только в зонах без явного фона (welcome-экран,
+     прозрачные участки EditorPane). */
+  background-color: rgb(14 31 37);
+}
+
+:root[data-theme='mb-samurai'] body {
+  background: transparent;
+}
+
+/*
+ * v0.10.5: «Frosted glass» панели — alpha 0, чистый blur.
+ * Панели полностью невидимы как заливка, остаются только blur-эффект
+ * (постер самурая размывается) и border-линии. Текст держится за счёт
+ * многослойного text-shadow.
+ *
+ * blur — обязателен, иначе на ярких/детальных участках постера текст
+ * сольётся. Saturate(1.4) делает цвета постера насыщеннее под blur'ом.
+ *
+ * ВАЖНО: правило применяется ко ВСЕМ `.bg-bg/.bg-bg-elevated/.bg-bg-subtle`
+ * по умолчанию. Модалки и full-screen панели делают opt-out явно через
+ * `data-solid="true"` на корневом контейнере (см. selector-overrides ниже).
+ */
+:root[data-theme='mb-samurai'] .bg-bg {
+  background-color: transparent;
+  backdrop-filter: blur(40px) saturate(1.4);
+  -webkit-backdrop-filter: blur(40px) saturate(1.4);
+}
+
+:root[data-theme='mb-samurai'] .bg-bg-elevated:not(button):not([role='button']):not(input):not(textarea):not(select) {
+  background-color: transparent;
+  backdrop-filter: blur(34px) saturate(1.35);
+  -webkit-backdrop-filter: blur(34px) saturate(1.35);
+}
+
+/* Маленькие интерактивные chip'ы (`bg-bg-elevated` на button/input)
+   НЕ должны становиться отдельными blur-слоями: backdrop-filter создаёт
+   stacking-context, который в flex-ряду композера перекрывал зоны кликов
+   соседних кнопок (Plan+Code ▾, CostMeter). Оставляем им лёгкую заливку
+   и НЕ трогаем pointer-events / stacking. */
+:root[data-theme='mb-samurai'] button.bg-bg-elevated,
+:root[data-theme='mb-samurai'] [role='button'].bg-bg-elevated,
+:root[data-theme='mb-samurai'] input.bg-bg-elevated,
+:root[data-theme='mb-samurai'] textarea.bg-bg-elevated,
+:root[data-theme='mb-samurai'] select.bg-bg-elevated {
+  background-color: rgba(20, 40, 50, 0.55);
+}
+
+:root[data-theme='mb-samurai'] .bg-bg-subtle {
+  background-color: transparent;
+  backdrop-filter: blur(28px) saturate(1.3);
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+}
+
+/*
+ * Solid opt-out для модалок и full-screen панелей. Любой контейнер с
+ * `data-solid="true"` И его дочерние `.bg-bg/.bg-bg-elevated/.bg-bg-subtle`
+ * получают сплошной непрозрачный фон без blur. Это правильный путь
+ * вместо угадывания селекторов через `class*="z-["`, которые ломаются
+ * при изменении Tailwind-классов.
+ *
+ * Помечаем так:
+ *   - корневой overlay-фон модалки (тёмная плёнка)
+ *   - его внутренняя карточка
+ *   - full-screen панели типа ChangesSummary (`absolute inset-0 z-30 bg-bg`)
+ */
+:root[data-theme='mb-samurai'] [data-solid="true"] {
+  background-color: rgba(8, 18, 22, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+/* Full-screen панель (НЕ модальный backdrop), помеченная одновременно
+   `data-solid` И `.bg-bg` — например ChangesSummary (`absolute inset-0
+   z-30 bg-bg`). Она должна быть полностью непрозрачной, иначе чат под
+   ней просвечивает («бред»). Селектор бьёт по самому элементу с обоими
+   признаками, поэтому обычные модалки (`bg-black/60` без `.bg-bg`) не
+   затрагиваются и сохраняют свой полупрозрачный backdrop. */
+:root[data-theme='mb-samurai'] [data-solid="true"].bg-bg {
+  background-color: rgb(11, 24, 29) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-theme='mb-samurai'] [data-solid="true"] .bg-bg,
+:root[data-theme='mb-samurai'] [data-solid="true"] .bg-bg-elevated,
+:root[data-theme='mb-samurai'] [data-solid="true"] .bg-bg-subtle,
+:root[data-theme='mb-samurai'] [data-solid-card="true"] {
+  background-color: rgb(20 40 50) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-theme='mb-samurai'] [data-solid="true"] .text-fg,
+:root[data-theme='mb-samurai'] [data-solid="true"] .text-fg-muted,
+:root[data-theme='mb-samurai'] [data-solid="true"] .text-fg-subtle,
+:root[data-theme='mb-samurai'] [data-solid-card="true"] .text-fg,
+:root[data-theme='mb-samurai'] [data-solid-card="true"] .text-fg-muted,
+:root[data-theme='mb-samurai'] [data-solid-card="true"] .text-fg-subtle {
+  text-shadow: none;
+}
+
+/* Текст в полностью прозрачных панелях — максимальная многослойная
+   подсветка чтобы читалось на любом фоне (светлая луна, тёмные горы). */
+:root[data-theme='mb-samurai'] .text-fg,
+:root[data-theme='mb-samurai'] .text-fg-muted,
+:root[data-theme='mb-samurai'] .text-fg-subtle {
+  text-shadow:
+    0 0 4px rgba(0, 0, 0, 1),
+    0 1px 8px rgba(0, 0, 0, 0.95),
+    0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+/* Backdrop-blur нужен ТОЛЬКО когда у элемента есть свой положительный
+   stacking-context, иначе blur не сработает поверх postera (z-index: -1).
+   Tailwind-классы `bg-bg` уже идут с `position: relative` неявно, но для
+   явных fixed/absolute popover'ов мы даём отдельный класс. */
+:root[data-theme='mb-samurai'] .bg-bg:not(button):not([role='button']),
+:root[data-theme='mb-samurai'] .bg-bg-elevated:not(button):not([role='button']):not(input):not(textarea):not(select),
+:root[data-theme='mb-samurai'] .bg-bg-subtle:not(button):not([role='button']) {
+  /* `isolate` форсирует stacking-context: backdrop-filter применится
+     корректно поверх fixed-overlay постера. Интерактивные элементы
+     (button/input) исключены — иначе их stacking-context перекрывал
+     клики соседних кнопок в композере. */
+  isolation: isolate;
+}
+
+/* Мягкий бирюзовый glow по разделителям (правая граница FileTree,
+   левая граница ChatPane, нижняя граница TitleBar). Tailwind
+   border-border-subtle → rgb(var(--border-subtle)). v0.10.2: подняли
+   intensity, чтобы линии были заметны на тёмном фоне. */
+:root[data-theme='mb-samurai'] .border-border-subtle,
+:root[data-theme='mb-samurai'] .border-border {
+  box-shadow:
+    inset 0 0 0 1px rgba(154, 221, 224, 0.10),
+    0 0 10px rgba(255, 255, 255, 0.06);
+}
+
+/* Контуры accent-кнопок (Send, Run, Включить и т.п.) подсвечиваем
+   мягким белым swoop'ом. Контур остаётся бирюзовым через accent. */
+:root[data-theme='mb-samurai'] .border-accent\/40,
+:root[data-theme='mb-samurai'] .border-accent\/30,
+:root[data-theme='mb-samurai'] .border-accent\/20 {
+  box-shadow:
+    0 0 14px rgba(154, 221, 224, 0.32),
+    0 0 5px rgba(255, 255, 255, 0.22);
+}
+
+/* Заголовки (text-fg на font-bold/font-semibold) получают тонкий
+   белый text-shadow — выглядит как «чернила на бумаге Хокусая».
+   Селектор сужен до конкретных классов чтобы не светить ВСЕМ
+   текстам подряд (и не ломать читаемость body). */
+:root[data-theme='mb-samurai'] .text-fg.font-bold,
+:root[data-theme='mb-samurai'] .text-fg.font-semibold {
+  text-shadow:
+    0 0 12px rgba(168, 224, 227, 0.25),
+    0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+/* Иконки lucide в accent-цвете — лёгкое свечение */
+:root[data-theme='mb-samurai'] .text-accent {
+  filter: drop-shadow(0 0 4px rgba(125, 207, 209, 0.35))
+          drop-shadow(0 0 1px rgba(255, 255, 255, 0.25));
+}
+
+/* Активная вкладка / кнопка / row — белый луч поверх accent */
+:root[data-theme='mb-samurai'] .bg-accent\/15,
+:root[data-theme='mb-samurai'] .bg-accent\/20,
+:root[data-theme='mb-samurai'] .bg-accent\/25 {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 12px rgba(125, 207, 209, 0.2);
+}
+
+/* ─── OpenCode (точь-в-точь как в opencode.ai) ─── */
+:root[data-theme='opencode'] {
+  --bg: 10 10 10;                  /* #0a0a0a  — deepest black  */
+  --bg-elevated: 20 20 20;         /* #141414  */
+  --bg-subtle: 30 30 30;           /* #1e1e1e  */
+
+  --border: 72 72 72;              /* #484848  */
+  --border-subtle: 60 60 60;       /* #3c3c3c  */
+
+  --fg: 238 238 238;               /* #eeeeee  — off-white  */
+  --fg-muted: 128 128 128;         /* #808080  */
+  --fg-subtle: 96 96 96;           /* #606060  */
+
+  --accent: 250 178 131;           /* #fab283  — amber/orange  */
+  --accent-hover: 255 192 159;     /* #ffc09f  */
+
+  --code-bg: 17 17 17;             /* #111111  */
+
+  /* Open Design compatible tokens */
+  --od-bg: #0a0a0a;
+  --od-bg-app: #0a0a0a;
+  --od-bg-panel: #141414;
+  --od-bg-subtle: #1e1e1e;
+  --od-bg-elevated: #141414;
+  --od-surface: #141414;
+  --od-border: #484848;
+  --od-border-strong: #606060;
+  --od-border-soft: #3c3c3c;
+  --od-fg: #eeeeee;
+  --od-fg-muted: #808080;
+  --od-fg-subtle: #606060;
+  --od-fg-faint: #484848;
+  --od-accent: #fab283;
+  --od-accent-hover: #ffc09f;
+  --od-accent-active: #e09660;
+
+  /* ─── Семантические цвета из OpenCode (dark palette) ─── */
+  --od-secondary: #9d7cd8;         /* accent — фиолетовый (keywords) */
+  --od-success: #7fd88f;           /* success — зелёный */
+  --od-warning: #f5a742;           /* warning — оранжевый */
+  --od-error: #e06c75;             /* error — красный */
+  --od-info: #56b6c2;              /* info — бирюзовый */
+  --od-diff-add: #b8db87;          /* diff added */
+  --od-diff-delete: #e26a75;       /* diff deleted */
+
+  /* ─── Синтаксическая подсветка (из desktop theme overrides) ─── */
+  --od-syntax-comment: #808080;
+  --od-syntax-keyword: #9d7cd8;    /* фиолетовый */
+  --od-syntax-string: #7fd88f;     /* зелёный */
+  --od-syntax-primitive: #fab283;  /* янтарный (числа) */
+  --od-syntax-variable: #e06c75;   /* красный */
+  --od-syntax-property: #56b6c2;   /* бирюзовый */
+  --od-syntax-type: #e5c07b;       /* жёлтый (типы/классы) */
+  --od-syntax-constant: #f5a742;   /* оранжевый (константы) */
+  --od-syntax-operator: #56b6c2;   /* бирюзовый */
+  --od-syntax-object: #e06c75;     /* красный */
+  --od-syntax-function: #fab283;   /* янтарный */
+
+  /* ─── Markdown-подсветка ─── */
+  --od-markdown-heading: #9d7cd8;       /* фиолетовый */
+  --od-markdown-link: #fab283;          /* янтарный */
+  --od-markdown-link-text: #56b6c2;     /* бирюзовый */
+  --od-markdown-code: #7fd88f;          /* зелёный */
+  --od-markdown-block-quote: #e5c07b;   /* жёлтый */
+  --od-markdown-emph: #e5c07b;          /* жёлтый */
+  --od-markdown-strong: #f5a742;        /* оранжевый */
+  --od-markdown-list-item: #fab283;     /* янтарный */
+  --od-markdown-list-enum: #56b6c2;     /* бирюзовый */
+
+  color-scheme: dark;
+}

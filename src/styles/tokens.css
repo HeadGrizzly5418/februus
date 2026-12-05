@@ -1,0 +1,182 @@
+/* ============================================================
+   Open Design — Design Tokens (A2 defaults)
+   Universal token layer for februus + open-design integration
+   ============================================================ */
+:root {
+  /* ─── Surface palette ─── */
+  --od-bg: #0b0b0d;
+  --od-bg-app: #0b0b0d;
+  --od-bg-panel: #131316;
+  --od-bg-subtle: #1a1a1f;
+  --od-bg-muted: #1e1e23;
+  --od-bg-elevated: #19191c;
+  --od-surface: #131316;
+  --od-surface-warm: #131316;
+
+  /* ─── Border ─── */
+  --od-border: #26262c;
+  --od-border-strong: #38383f;
+  --od-border-soft: #1e1e23;
+
+  /* ─── Foreground ─── */
+  --od-fg: #e8e8ea;
+  --od-fg-2: #e8e8ea;
+  --od-fg-strong: #f2f2f4;
+  --od-fg-muted: #9a9aa3;
+  --od-fg-subtle: #6b6b75;
+  --od-fg-faint: #4e4e56;
+
+  /* ─── Accent ─── */
+  --od-accent: #7c5cff;
+  --od-accent-on: #ffffff;
+  --od-accent-hover: #8a6cff;
+  --od-accent-active: #6b4de6;
+  --od-accent-soft: rgba(124, 92, 255, 0.16);
+  --od-accent-tint: rgba(124, 92, 255, 0.08);
+
+  /* ─── Semantic ─── */
+  --od-success: #16a34a;
+  --od-success-bg: rgba(22, 163, 74, 0.12);
+  --od-success-border: rgba(22, 163, 74, 0.28);
+  --od-warn: #eab308;
+  --od-warn-bg: rgba(234, 179, 8, 0.12);
+  --od-warn-border: rgba(234, 179, 8, 0.28);
+  --od-danger: #dc2626;
+  --od-danger-bg: rgba(220, 38, 38, 0.12);
+  --od-danger-border: rgba(220, 38, 38, 0.28);
+  --od-blue: #3b82f6;
+  --od-blue-bg: rgba(59, 130, 246, 0.12);
+  --od-blue-border: rgba(59, 130, 246, 0.28);
+  --od-purple: #8b5cf6;
+  --od-purple-bg: rgba(139, 92, 246, 0.12);
+  --od-purple-border: rgba(139, 92, 246, 0.28);
+  --od-amber: #f59e0b;
+  --od-amber-bg: rgba(245, 158, 11, 0.12);
+
+  /* ─── Typography — fonts ─── */
+  --od-font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --od-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --od-font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* ─── Typography — type scale ─── */
+  --od-text-xs: 11px;
+  --od-text-sm: 12.5px;
+  --od-text-base: 13.5px;
+  --od-text-lg: 15px;
+  --od-text-xl: 18px;
+  --od-text-2xl: 24px;
+  --od-text-3xl: 32px;
+  --od-text-4xl: 48px;
+
+  /* ─── Typography — leading & tracking ─── */
+  --od-leading-body: 1.5;
+  --od-leading-tight: 1.2;
+  --od-leading-relaxed: 1.65;
+  --od-tracking-display: -0.02em;
+  --od-tracking-tight: -0.01em;
+  --od-tracking-body: 0;
+  --od-tracking-wide: 0.02em;
+  --od-tracking-caps: 0.06em;
+
+  /* ─── Spacing — base scale (4px grid) ─── */
+  --od-space-1: 4px;
+  --od-space-2: 8px;
+  --od-space-3: 12px;
+  --od-space-4: 16px;
+  --od-space-5: 20px;
+  --od-space-6: 24px;
+  --od-space-8: 32px;
+  --od-space-10: 40px;
+  --od-space-12: 48px;
+  --od-space-16: 64px;
+
+  /* ─── Radius ─── */
+  --od-radius-xs: 4px;
+  --od-radius-sm: 6px;
+  --od-radius: 8px;
+  --od-radius-md: 12px;
+  --od-radius-lg: 16px;
+  --od-radius-pill: 9999px;
+
+  /* ─── Elevation ─── */
+  --od-elev-flat: none;
+  --od-elev-ring: 0 0 0 1px var(--od-border);
+  --od-elev-raised: 0 2px 8px rgba(0, 0, 0, 0.24);
+  --od-elev-dropdown: 0 8px 24px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.2);
+  --od-elev-modal: 0 24px 60px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.25);
+
+  /* ─── Focus ─── */
+  --od-focus-ring: 0 0 0 3px rgba(124, 92, 255, 0.3);
+
+  /* ─── Motion ─── */
+  --od-motion-fast: 150ms;
+  --od-motion-base: 200ms;
+  --od-motion-slow: 300ms;
+  --od-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --od-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --od-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --od-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Dark theme (explicit) ─── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --od-bg: #0b0b0d;
+  --od-bg-app: #0b0b0d;
+  --od-bg-panel: #131316;
+  --od-bg-subtle: #1a1a1f;
+  --od-bg-muted: #1e1e23;
+  --od-bg-elevated: #19191c;
+  --od-surface: #131316;
+  --od-surface-warm: #131316;
+
+  --od-border: #26262c;
+  --od-border-strong: #38383f;
+  --od-border-soft: #1e1e23;
+
+  --od-fg: #e8e8ea;
+  --od-fg-2: #e8e8ea;
+  --od-fg-strong: #f2f2f4;
+  --od-fg-muted: #9a9aa3;
+  --od-fg-subtle: #6b6b75;
+  --od-fg-faint: #4e4e56;
+
+  --od-accent: #7c5cff;
+  --od-accent-on: #ffffff;
+  --od-accent-hover: #8a6cff;
+  --od-accent-active: #6b4de6;
+  --od-accent-soft: rgba(124, 92, 255, 0.16);
+  --od-accent-tint: rgba(124, 92, 255, 0.08);
+
+  --od-shadow-xs: 0 1px 0 rgba(0, 0, 0, 0.2);
+  --od-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --od-shadow-md: 0 6px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --od-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6), 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ─── Spacing scale (tailwind-compatible) ─── */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Elevation */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 8px rgba(0, 0, 0, 0.24);
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgba(124, 92, 255, 0.3);
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,55 @@
+/* ============================================================
+   Open Design — Base Reset & Typography
+   ============================================================ */
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--od-font-body);
+  color: var(--fg);
+  background: var(--bg);
+  font-size: var(--od-text-base);
+  line-height: var(--od-leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography utilities ─── */
+.od-text-xs { font-size: var(--od-text-xs); }
+.od-text-sm { font-size: var(--od-text-sm); }
+.od-text-base { font-size: var(--od-text-base); }
+.od-text-lg { font-size: var(--od-text-lg); }
+.od-text-xl { font-size: var(--od-text-xl); }
+.od-text-2xl { font-size: var(--od-text-2xl); }
+.od-text-3xl { font-size: var(--od-text-3xl); }
+.od-text-4xl { font-size: var(--od-text-4xl); }
+
+.od-leading-tight { line-height: var(--od-leading-tight); }
+.od-leading-body { line-height: var(--od-leading-body); }
+.od-leading-relaxed { line-height: var(--od-leading-relaxed); }
+
+.od-tracking-display { letter-spacing: var(--od-tracking-display); }
+.od-tracking-tight { letter-spacing: var(--od-tracking-tight); }
+.od-tracking-body { letter-spacing: var(--od-tracking-body); }
+.od-tracking-wide { letter-spacing: var(--od-tracking-wide); }
+.od-tracking-caps { letter-spacing: var(--od-tracking-caps); }
+
+/* ─── Font weight utilities ─── */
+.od-font-normal { font-weight: 400; }
+.od-font-medium { font-weight: 500; }
+.od-font-semibold { font-weight: 600; }
+.od-font-bold { font-weight: 700; }
+
+/* ─── Loading shell ─── */
+.od-loading-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  color: var(--fg-muted);
+  background: var(--bg);
+  font: 500 13px/1.4 var(--od-font-body);
+}

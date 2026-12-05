@@ -1,0 +1,469 @@
+@import './themes.css';
+@import './tokens.css';
+@import './base.css';
+@import './primitives.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+/* Scrollbar — uses theme palette */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--fg-subtle));
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+/* Drag region for the custom titlebar */
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Markdown — also themed */
+.prose-chat {
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgb(var(--fg));
+}
+.prose-chat p { margin: 0.4em 0; }
+.prose-chat .prose-chat-paragraph { margin: 0.4em 0; }
+.prose-chat ul, .prose-chat ol { margin: 0.4em 0; padding-left: 1.4em; }
+.prose-chat li { margin: 0.15em 0; }
+.prose-chat strong, .prose-chat b {
+  font-weight: 600;
+  color: rgb(var(--fg));
+}
+.prose-chat em, .prose-chat i {
+  font-style: italic;
+  color: rgb(var(--fg));
+}
+.prose-chat hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--border));
+  margin: 0.8em 0;
+}
+
+/* Выделение текста в чате — accent-цвет, чтобы было заметно. */
+.prose-chat ::selection,
+.chat-pane ::selection,
+textarea::selection,
+input::selection {
+  background: rgb(var(--accent) / 0.4);
+  color: rgb(var(--fg));
+}
+.prose-chat h1, .prose-chat h2, .prose-chat h3 {
+  font-weight: 600;
+  margin: 0.8em 0 0.3em;
+  color: rgb(var(--fg));
+}
+.prose-chat h1 { font-size: 1.25em; }
+.prose-chat h2 { font-size: 1.15em; }
+.prose-chat h3 { font-size: 1.05em; }
+.prose-chat a { color: rgb(var(--accent)); text-decoration: underline; text-underline-offset: 2px; }
+.prose-chat code {
+  background: rgb(var(--bg-subtle));
+  border: 1px solid rgb(var(--border));
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+}
+.prose-chat pre {
+  background: rgb(var(--code-bg));
+  border: 1px solid rgb(var(--border));
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 0.6em 0;
+  overflow-x: auto;
+}
+.prose-chat pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 12.5px;
+  color: rgb(var(--fg));
+}
+.prose-chat blockquote {
+  border-left: 2px solid rgb(var(--border));
+  padding-left: 0.8em;
+  color: rgb(var(--fg-muted));
+  margin: 0.5em 0;
+}
+.prose-chat table { border-collapse: collapse; margin: 0.5em 0; }
+.prose-chat th, .prose-chat td {
+  border: 1px solid rgb(var(--border));
+  padding: 4px 8px;
+}
+
+/* ─── Agent turn (sharrowkin-style streaming) ─── */
+@keyframes agentSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes agentBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Tutorial spotlight — мягкое «дыхание» border/glow */
+@keyframes tutorial-ring-breathe {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px rgb(var(--accent) / 0.55),
+      0 0 10px rgb(var(--accent) / 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 0 2px rgb(var(--accent)),
+      0 0 26px rgb(var(--accent) / 0.45);
+  }
+}
+
+.tutorial-spotlight-ring {
+  animation: tutorial-ring-breathe 2.8s ease-in-out infinite;
+}
+
+.agent-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 2px 12px;
+  animation: agentSlideUp 0.35s ease-out both;
+}
+
+.agent-think-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: flex-start;
+}
+
+.agent-think-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 0;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgb(var(--fg-muted));
+  transition: color 0.15s ease;
+}
+.agent-think-toggle:hover { color: rgb(var(--fg)); }
+.agent-think-toggle.open { color: rgb(var(--fg)); }
+
+.agent-tchev {
+  color: rgb(var(--fg-subtle));
+  transition: transform 0.2s ease;
+}
+.agent-tchev.open { transform: rotate(180deg); }
+
+.agent-tools-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+}
+
+.agent-tr-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  animation: agentSlideUp 0.22s ease-out both;
+}
+
+.agent-tr {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgb(var(--bg-subtle));
+  transition: background 0.15s ease, transform 0.1s ease;
+  min-height: 0;
+}
+.agent-tr-clickable { cursor: pointer; }
+.agent-tr-clickable:hover {
+  background: rgb(var(--bg-elevated));
+  transform: translateX(1px);
+}
+
+.agent-tr-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(var(--fg));
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.agent-tr-target {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: rgb(var(--fg-muted));
+  background: rgb(var(--bg-elevated));
+  border-radius: 5px;
+  padding: 1px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 180px;
+  flex-shrink: 1;
+}
+
+.agent-tr-target-cmd {
+  max-width: min(520px, 100%);
+}
+
+.agent-tr-pending {
+  border: 1px solid rgb(251 191 36 / 0.25);
+  background: rgb(251 191 36 / 0.06);
+}
+
+.agent-tr-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.agent-tr-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+
+.agent-tr-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.agent-tr-btn-reject {
+  background: rgb(var(--bg-elevated));
+  color: rgb(var(--fg-muted));
+}
+.agent-tr-btn-reject:hover:not(:disabled) {
+  background: rgb(var(--bg-subtle));
+  color: rgb(var(--fg));
+}
+
+.agent-tr-btn-accept {
+  background: rgb(var(--accent));
+  color: white;
+}
+.agent-tr-btn-accept:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.agent-review-hint {
+  animation: agentSlideUp 0.2s ease-out both;
+}
+
+.agent-tr-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.65;
+  color: rgb(var(--fg-muted));
+  background: rgb(var(--code-bg));
+  border: 1px solid rgb(var(--border));
+  border-radius: 0 0 8px 8px;
+  padding: 8px 12px;
+  margin: 0;
+  max-height: 220px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  animation: agentSlideUp 0.15s ease-out;
+}
+.agent-tr-code code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.agent-prose {
+  font-size: 13px;
+  line-height: 1.65;
+  animation: agentSlideUp 0.3s ease-out both;
+}
+
+.agent-prose.chat-reply {
+  align-self: flex-start;
+  max-width: min(720px, 100%);
+  padding: 12px 14px 14px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--border-subtle));
+  background: linear-gradient(
+    165deg,
+    rgb(var(--bg-elevated) / 0.92) 0%,
+    rgb(var(--bg-subtle) / 0.55) 100%
+  );
+  box-shadow: 0 1px 0 rgb(var(--border-subtle) / 0.6);
+}
+
+.agent-prose.chat-reply .prose-chat {
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.agent-prose.chat-reply .prose-chat h2:first-child,
+.agent-prose.chat-reply .prose-chat h3:first-child {
+  margin-top: 0;
+}
+
+.agent-prose.chat-reply .prose-chat h2 {
+  font-size: 1.12em;
+  letter-spacing: -0.02em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid rgb(var(--border-subtle));
+  margin-bottom: 0.55em;
+}
+
+.agent-prose.chat-reply .prose-chat h3 {
+  font-size: 1.02em;
+  color: rgb(var(--accent));
+  margin-top: 0.85em;
+}
+
+.agent-prose.chat-reply .prose-chat ul,
+.agent-prose.chat-reply .prose-chat ol {
+  margin: 0.55em 0;
+  padding-left: 1.25em;
+}
+
+.agent-prose.chat-reply .prose-chat li {
+  margin: 0.28em 0;
+  padding-left: 0.15em;
+}
+
+.agent-prose.chat-reply .prose-chat li::marker {
+  color: rgb(var(--accent));
+}
+
+.agent-prose.chat-reply .prose-chat table {
+  width: 100%;
+  font-size: 12.5px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgb(var(--border-subtle));
+}
+
+.agent-prose.chat-reply .prose-chat th {
+  background: rgb(var(--bg-subtle));
+  font-weight: 600;
+}
+
+.agent-prose.chat-reply .prose-chat blockquote {
+  border-left-color: rgb(var(--accent) / 0.45);
+  background: rgb(var(--bg-subtle) / 0.45);
+  border-radius: 0 8px 8px 0;
+  padding: 0.45em 0.75em;
+}
+
+.agent-scursor {
+  display: inline-block;
+  width: 2px;
+  height: 13px;
+  background: rgb(var(--fg-muted));
+  vertical-align: -2px;
+  border-radius: 1px;
+  animation: agentBlink 0.9s steps(1) infinite;
+  margin-left: 1px;
+}
+
+.agent-reasoning {
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgb(var(--fg-muted));
+  font-style: italic;
+}
+
+.agent-status-nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgb(var(--bg-subtle));
+  border: 1px solid rgb(var(--border-subtle));
+  font-size: 12.5px;
+  color: rgb(var(--fg-muted));
+  font-style: italic;
+  animation: agentSlideUp 0.3s ease-out both;
+}
+
+.agent-status-icon {
+  flex-shrink: 0;
+  font-style: normal;
+}
+
+/* ─── Sakura theme decorations ─── */
+
+/* Falling petal animation handled via Tailwind animation; here is the leaf SVG bg */
+.sakura-petal {
+  position: absolute;
+  top: -20px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  background: radial-gradient(circle at 30% 30%, #ffd0e0, #ff8aaf 65%, #c45680 100%);
+  border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+  filter: drop-shadow(0 0 4px rgba(255, 138, 175, 0.5));
+  opacity: 0;
+}
+
+@keyframes fall {
+  0%   { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.85; }
+  90%  { opacity: 0.85; }
+  100% { transform: translate3d(40px, 110vh, 0) rotate(720deg); opacity: 0; }
+}
+
+/* Katana decorative element shown next to the brand in sakura mode */
+.katana-emoji {
+  display: inline-block;
+  filter: drop-shadow(0 0 6px rgba(255, 138, 175, 0.6));
+  transform: rotate(-15deg);
+}

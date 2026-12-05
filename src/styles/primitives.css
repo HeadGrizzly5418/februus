@@ -1,0 +1,366 @@
+/* ============================================================
+   Open Design — Primitives
+   Buttons, inputs, forms, and reusable UI primitives
+   ============================================================ */
+
+/* ─── Buttons ─── */
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--od-radius-sm);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition:
+    background var(--od-motion-fast) var(--od-ease-standard),
+    border-color var(--od-motion-fast) var(--od-ease-standard),
+    color var(--od-motion-fast) var(--od-ease-standard),
+    box-shadow var(--od-motion-fast) var(--od-ease-standard),
+    transform var(--od-motion-fast) var(--od-ease-standard);
+}
+button:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Primary */
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18) inset, var(--od-shadow-xs);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+button.primary:active:not(:disabled) {
+  background: var(--accent-active);
+}
+
+/* Primary Ghost */
+button.primary-ghost {
+  background: var(--bg-elevated);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+}
+button.primary-ghost:hover:not(:disabled) {
+  background: var(--accent-tint);
+}
+
+/* Ghost */
+button.ghost {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--fg);
+}
+button.ghost:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+/* Subtle */
+button.subtle {
+  background: var(--bg-subtle);
+  border-color: transparent;
+  color: var(--fg);
+}
+button.subtle:hover:not(:disabled) {
+  background: var(--bg-muted);
+}
+
+/* Icon button */
+button.icon-btn {
+  padding: 6px 10px;
+  font-size: 13px;
+}
+
+/* Success flash (transient) */
+button.ghost.is-success-flash {
+  border-color: var(--od-success-border, var(--od-success));
+  background: var(--od-success-bg, rgba(22, 163, 74, 0.08));
+  color: var(--od-success);
+}
+
+/* ─── Screen reader only ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Inputs ─── */
+input:not([type="checkbox"]):not([type="radio"]),
+textarea,
+select {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--od-radius-sm);
+  padding: 7px 10px;
+  width: 100%;
+  transition:
+    border-color var(--od-motion-fast) var(--od-ease-standard),
+    box-shadow var(--od-motion-fast) var(--od-ease-standard);
+}
+input:not([type="checkbox"]):not([type="radio"]):placeholder,
+textarea::placeholder,
+select::placeholder {
+  color: var(--fg-subtle);
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+/* Native select */
+select {
+  padding-right: 32px;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%239a9aa3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3 5 6 8 9 5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+}
+select::-ms-expand { display: none; }
+
+/* ─── Custom select (od-select) ─── */
+.od-select {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+.od-select-trigger {
+  width: 100%;
+  min-width: 0;
+  min-height: 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--fg);
+  text-align: left;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--od-radius-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--od-motion-fast) var(--od-ease-standard),
+    box-shadow var(--od-motion-fast) var(--od-ease-standard),
+    background var(--od-motion-fast) var(--od-ease-standard);
+}
+.od-select-trigger:hover:not(:disabled),
+.od-select-trigger[aria-expanded='true'] {
+  border-color: var(--border);
+  background: var(--bg-subtle);
+}
+.od-select-trigger:focus-visible,
+.od-select-trigger[aria-expanded='true'] {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.od-select-trigger:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.od-select-trigger svg {
+  color: var(--fg-muted);
+  transition: transform var(--od-motion-fast) var(--od-ease-standard);
+}
+.od-select-trigger[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.od-select-value,
+.od-select-option-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.od-select-menu {
+  z-index: 9000;
+  padding: 4px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  max-width: calc(100vw - 24px);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--od-radius-sm);
+  box-shadow: var(--od-elev-dropdown);
+}
+.od-select-menu.portal {
+  position: fixed;
+}
+.od-select-menu.inline {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: min(280px, 48vh);
+}
+.od-select-option {
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  color: var(--fg);
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+.od-select-option:hover:not(:disabled),
+.od-select-option.active:not(:disabled) {
+  background: var(--bg-subtle);
+}
+.od-select-option.selected {
+  color: var(--fg);
+  font-weight: 600;
+}
+.od-select-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.od-select-option-check {
+  display: inline-flex;
+  justify-content: center;
+  color: var(--accent);
+  opacity: 0;
+}
+.od-select-option.selected .od-select-option-check {
+  opacity: 1;
+}
+.od-select-group + .od-select-group {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-soft);
+}
+.od-select-group-label {
+  padding: 6px 8px 4px;
+  color: var(--fg-faint);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ─── Code ─── */
+code {
+  font-family: var(--od-font-mono);
+  background: var(--bg-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+  color: var(--fg);
+}
+
+/* ─── Cards ─── */
+.od-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--od-radius);
+  padding: var(--od-space-4);
+}
+.od-card-elevated {
+  box-shadow: var(--od-elev-raised);
+}
+
+/* ─── Badges / Pills ─── */
+.od-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--od-radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.od-badge-success {
+  background: var(--od-success-bg);
+  color: var(--od-success);
+  border-color: var(--od-success-border);
+}
+.od-badge-warn {
+  background: var(--od-warn-bg);
+  color: var(--od-warn);
+  border-color: var(--od-warn-border);
+}
+.od-badge-danger {
+  background: var(--od-danger-bg);
+  color: var(--od-danger);
+  border-color: var(--od-danger-border);
+}
+.od-badge-blue {
+  background: var(--od-blue-bg);
+  color: var(--od-blue);
+  border-color: var(--od-blue-border);
+}
+.od-badge-purple {
+  background: var(--od-purple-bg);
+  color: var(--od-purple);
+  border-color: var(--od-purple-border);
+}
+
+/* ─── Divider ─── */
+.od-divider {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: var(--od-space-4) 0;
+}
+
+/* ─── Tooltip base ─── */
+.od-tooltip {
+  position: absolute;
+  z-index: 9999;
+  padding: 4px 8px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--fg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--od-radius-sm);
+  box-shadow: var(--od-elev-dropdown);
+  pointer-events: none;
+  white-space: nowrap;
+}

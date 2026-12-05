@@ -1,0 +1,50 @@
+/* ─────────────────────────────────────────────────────────────────────────
+ * Design System Token Defaults (A2 fallback values)
+ *
+ * Fallback values for every Layer A2 token in the shared schema.
+ * When a brand doesn't specify an A2 token, these values are used.
+ * ─────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* Accent states */
+  --accent-on: #ffffff;
+  --accent-hover: var(--accent-hover);
+  --accent-active: var(--accent-active);
+
+  /* Semantic state */
+  --success: #16a34a;
+  --warn: #eab308;
+  --danger: #dc2626;
+
+  /* Monospace font */
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  /* Base spacing scale (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius scale */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --elev-flat: none;
+  --elev-ring: 0 0 0 1px var(--border);
+  --elev-raised: 0 2px 8px rgba(0, 0, 0, 0.24);
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(124, 92, 255, 0.3);
+
+  /* Motion */
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
